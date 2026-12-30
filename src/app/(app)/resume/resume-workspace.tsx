@@ -270,6 +270,7 @@ export function ResumeWorkspace({
         <DocumentPreview
           className="min-[1040px]:h-full min-[1040px]:min-h-0"
           zoomControls
+          defaultZoom="fit-width"
           label={theme.name}
           meta={(pages) => `PDF preview · ${PAPER_SIZES[paper].label} · ${pages} ${pages === 1 ? "page" : "pages"}${fit > 0 ? " · squeezed to fit" : ""}`}
           onPages={onPages}
