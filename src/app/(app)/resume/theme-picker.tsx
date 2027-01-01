@@ -4,9 +4,10 @@ import { useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { resolveTheme, THEME_FONTS, themeCollection, type ThemeData } from "@/lib/themes";
+import { themeCollection } from "@/lib/theme-patterns";
+import { resolveTheme, THEME_FONTS, type ThemeData } from "@/lib/themes";
 
-type ThemeFilter = "all" | "original" | "ats";
+type ThemeFilter = "all" | "original" | "ats" | "stylus";
 
 type ThemePickerProps = {
   themes: ThemeData[];
@@ -45,6 +46,7 @@ export function ThemePicker({ themes, activeId, userName, onSelect, onCustomize,
   const builtIn = themes.filter((theme) => theme.builtIn);
   const original = builtIn.filter((theme) => themeCollection(theme) === "original");
   const ats = builtIn.filter((theme) => themeCollection(theme) === "ats");
+  const stylus = builtIn.filter((theme) => themeCollection(theme) === "stylus");
   const custom = themes.filter((theme) => !theme.builtIn);
   const active = themes.find((theme) => theme.id === activeId);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -53,6 +55,7 @@ export function ThemePicker({ themes, activeId, userName, onSelect, onCustomize,
     { id: "all", label: "All", count: builtIn.length },
     { id: "original", label: "Original", count: original.length },
     { id: "ats", label: "AI & ATS-Safe", count: ats.length },
+    { id: "stylus", label: "Stylus", count: stylus.length },
   ];
 
   const renderGrid = (items: ThemeData[]) => (
@@ -107,10 +110,17 @@ export function ThemePicker({ themes, activeId, userName, onSelect, onCustomize,
               {renderGrid(ats)}
             </div>
           )}
+          {stylus.length > 0 && (
+            <div className="flex flex-col gap-2.5">
+              <h2 className="text-label text-muted">Stylus · {stylus.length}</h2>
+              {renderGrid(stylus)}
+            </div>
+          )}
         </div>
       )}
       {filter === "original" && renderGrid(original)}
       {filter === "ats" && renderGrid(ats)}
+      {filter === "stylus" && renderGrid(stylus)}
 
       <h2 className="mt-2.5 text-label text-muted">Your themes</h2>
       {custom.length > 0 && (
@@ -208,7 +218,7 @@ function ThemeThumbnail({
   userName: string;
   onSelect: () => void;
 }) {
-  const { split, columns, sidebarEnd, tintedSidebar, darkSidebar, sideHeadings, centered, banner, onAccent, timeline, sheetBackground, nameStyle, ornaments, panelAccent } = resolveTheme(theme);
+  const { split, columns, sidebarEnd, tintedSidebar, darkSidebar, sideHeadings, centered, banner, bannerBackground, onAccent, timeline, sheetBackground, nameStyle, ornaments, panelAccent } = resolveTheme(theme, theme.layout, 0, { preview: true });
   const accent = { background: theme.accent };
   // A large name (E35-8) is heavy and tight, in capitals where the theme sets them.
   const name = (
@@ -256,7 +266,7 @@ function ThemeThumbnail({
       >
         {ornaments.edgeBar && <span className="absolute inset-y-2 left-0 w-[6px]" style={accent} />}
         {banner ? (
-          <span className="-mx-1 flex flex-col rounded-[3px] px-2 py-1.5" style={accent}>
+          <span className="-mx-1 flex flex-col rounded-[3px] px-2 py-1.5" style={bannerBackground ? { background: bannerBackground } : accent}>
             {name}
           </span>
         ) : (

@@ -25,7 +25,7 @@ beforeEach(async () => {
 afterAll(() => db.$disconnect());
 
 describe("built-in seed", () => {
-  it("creates all thirty-six built-in themes and nothing else", async () => {
+  it("creates all fifty-six built-in themes and nothing else", async () => {
     expect(await db.theme.findMany({ orderBy: { id: "asc" }, select: { id: true, builtIn: true } })).toEqual(
       BUILT_IN_THEMES.map((theme) => theme.id).sort().map((id) => ({ id, builtIn: true })),
     );
@@ -33,7 +33,7 @@ describe("built-in seed", () => {
     expect(await db.profileField.count()).toBe(0);
     expect(await db.setting.count()).toBe(0);
     expect(await db.application.count()).toBe(0);
-    expect(BUILT_IN_THEMES).toHaveLength(36);
+    expect(BUILT_IN_THEMES).toHaveLength(56);
   });
 
   it("is safe to run again: it keeps the user's data and restores changed built-in themes", async () => {
@@ -46,7 +46,7 @@ describe("built-in seed", () => {
 
     expect((await basics()).name).toBe("Me");
     expect((await db.setting.findUniqueOrThrow({ where: { key: "paper" } })).value).toBe("LETTER");
-    expect(await db.theme.count()).toBe(37);
+    expect(await db.theme.count()).toBe(57);
     expect(await db.theme.findUniqueOrThrow({ where: { id: "classic" } })).toMatchObject({ accent: "#1d1c1a", headerStyle: "PLAIN", dateStyle: "INLINE" });
   });
 });

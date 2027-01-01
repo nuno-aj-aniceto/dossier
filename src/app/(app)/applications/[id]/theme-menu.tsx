@@ -13,11 +13,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { themeCollection, type ThemeCollection } from "@/lib/themes";
+import { themeCollection, type ThemeCollection } from "@/lib/theme-patterns";
 
 const COLLECTION_LABELS: Record<ThemeCollection, string> = {
   original: "Built-in",
   ats: "AI & ATS-Safe",
+  stylus: "Stylus",
   custom: "Your themes",
 };
 
